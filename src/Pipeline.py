@@ -41,23 +41,23 @@ config = {
 
 
 # add bin no. and bin_spacing 
-bin_spacing_m = 3.75
-range_m = 2000
+# bin_spacing_m = 3.75
+# range_m = 2000
 
-# add bin_index (0, 1, 2, ...)
-df.insert(0, "bin_index", np.arange(len(df)))
+# # add bin_index (0, 1, 2, ...)
+# df.insert(0, "bin_index", np.arange(len(df)))
 
-# add range_m (0, 3.75, 7.5, ...)
-df.insert(1, "range_m", df["bin_index"] * bin_spacing_m)
+# # add range_m (0, 3.75, 7.5, ...)
+# df.insert(1, "range_m", df["bin_index"] * bin_spacing_m)
 
-#find signal to noise ratio
-df["SNR_analog"] = df["analog"] / df["analog_sterr"]
-df["SNR_Photon"] = df["photon_counting"] / df["pc_sterr"]
+# #find signal to noise ratio
+# df["SNR_analog"] = df["analog"] / df["analog_sterr"]
+# df["SNR_Photon"] = df["photon_counting"] / df["pc_sterr"]
 
-#Change MHz to Photon_per_bin
-df["photon_per_bin"] = df["photon_counting"] * config["bin_width_ns"] * 1e-3
+# #Change MHz to Photon_per_bin
+# df["photon_per_bin"] = df["photon_counting"] * config["bin_width_ns"] * 1e-3
 
-print(df.head())
+# print(df.head())
 
 
 # In[ ]:
